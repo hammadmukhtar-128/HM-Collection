@@ -56,8 +56,8 @@
                             <span style="color: #666; font-size: 0.875rem;">{{ $item->watch->brand }}</span>
                         </td>
                         <td style="padding: 1rem; text-align: center; border-bottom: 1px solid #e0e0e0;">{{ $item->quantity }}</td>
-                        <td style="padding: 1rem; text-align: right; border-bottom: 1px solid #e0e0e0;">${{ number_format($item->price, 2) }}</td>
-                        <td style="padding: 1rem; text-align: right; border-bottom: 1px solid #e0e0e0;">${{ number_format($item->subtotal, 2) }}</td>
+                        <td style="padding: 1rem; text-align: right; border-bottom: 1px solid #e0e0e0;">Rs. {{ number_format($item->price, 2) }}</td>
+                        <td style="padding: 1rem; text-align: right; border-bottom: 1px solid #e0e0e0;">Rs. {{ number_format($item->subtotal, 2) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -68,7 +68,7 @@
         <div style="width: 300px;">
             <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
                 <span style="color: #666;">Subtotal:</span>
-                <span style="font-weight: 600;">${{ number_format($order->total_amount, 2) }}</span>
+                <span style="font-weight: 600;">Rs. {{ number_format($order->total_amount, 2) }}</span>
             </div>
             <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
                 <span style="color: #666;">Shipping:</span>
@@ -76,7 +76,7 @@
             </div>
             <div style="display: flex; justify-content: space-between; padding: 1rem 0; margin-top: 0.5rem; border-top: 2px solid #667eea;">
                 <span style="font-weight: 700; font-size: 1.25rem; color: #333;">Total:</span>
-                <span style="font-weight: 700; font-size: 1.25rem; color: #667eea;">${{ number_format($order->total_amount, 2) }}</span>
+                <span style="font-weight: 700; font-size: 1.25rem; color: #667eea;">Rs. {{ number_format($order->total_amount, 2) }}</span>
             </div>
         </div>
     </div>

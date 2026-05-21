@@ -39,7 +39,7 @@
                             </div>
                         </td>
                         <td style="padding: 1rem; text-align: center;">
-                            <span style="font-weight: 600; color: #667eea;">${{ number_format($item->price, 2) }}</span>
+                            <span style="font-weight: 600; color: #667eea;">Rs. {{ number_format($item->price, 2) }}</span>
                         </td>
                         <td style="padding: 1rem; text-align: center;">
                             <form action="{{ route('cart.update', $item->id) }}" method="POST" style="display: inline-flex; align-items: center; gap: 0.5rem;">
@@ -50,7 +50,7 @@
                             </form>
                         </td>
                         <td style="padding: 1rem; text-align: right;">
-                            <span style="font-weight: 700; color: #333; font-size: 1.1rem;">${{ number_format($item->subtotal, 2) }}</span>
+                            <span style="font-weight: 700; color: #333; font-size: 1.1rem;">Rs. {{ number_format($item->subtotal, 2) }}</span>
                         </td>
                         <td style="padding: 1rem; text-align: center;">
                             <form action="{{ route('cart.remove', $item->id) }}" method="POST" style="display: inline;">
@@ -76,7 +76,7 @@
             <h2 style="color: #667eea; margin-bottom: 1rem; font-size: 1.5rem;">Order Summary</h2>
             <div style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #e0e0e0;">
                 <span style="color: #666;">Subtotal:</span>
-                <span style="font-weight: 600;">${{ number_format($cart->total, 2) }}</span>
+                <span style="font-weight: 600;">Rs. {{ number_format($cart->total, 2) }}</span>
             </div>
             <div style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #e0e0e0;">
                 <span style="color: #666;">Shipping:</span>
@@ -84,7 +84,7 @@
             </div>
             <div style="display: flex; justify-content: space-between; padding: 1rem 0; margin-top: 1rem; border-top: 2px solid #667eea;">
                 <span style="font-weight: 700; font-size: 1.25rem; color: #333;">Total:</span>
-                <span style="font-weight: 700; font-size: 1.25rem; color: #667eea;">${{ number_format($cart->total, 2) }}</span>
+                <span style="font-weight: 700; font-size: 1.25rem; color: #667eea;">Rs. {{ number_format($cart->total, 2) }}</span>
             </div>
             <a href="{{ route('checkout') }}" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; text-align: center;">Proceed to Checkout</a>
             <a href="{{ route('dashboard') }}" class="btn btn-outline" style="width: 100%; margin-top: 0.5rem; text-align: center;">Continue Shopping</a>

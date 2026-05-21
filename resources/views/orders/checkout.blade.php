@@ -128,7 +128,7 @@
                     <div style="flex: 1;">
                         <h4 style="font-size: 0.9rem; color: #333; margin-bottom: 0.25rem;">{{ $item->watch->name }}</h4>
                         <p style="font-size: 0.875rem; color: #666;">Qty: {{ $item->quantity }}</p>
-                        <p style="font-size: 0.875rem; color: #667eea; font-weight: 600;">${{ number_format($item->subtotal, 2) }}</p>
+                        <p style="font-size: 0.875rem; color: #667eea; font-weight: 600;">Rs. {{ number_format($item->subtotal, 2) }}</p>
                     </div>
                 </div>
             @endforeach
@@ -137,7 +137,7 @@
         <div style="border-top: 2px solid #e0e0e0; padding-top: 1rem;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                 <span style="color: #666;">Subtotal:</span>
-                <span style="font-weight: 600;">${{ number_format($cart->total, 2) }}</span>
+                <span style="font-weight: 600;">Rs. {{ number_format($cart->total, 2) }}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                 <span style="color: #666;">Shipping:</span>
@@ -145,7 +145,7 @@
             </div>
             <div style="display: flex; justify-content: space-between; padding-top: 1rem; border-top: 2px solid #667eea; margin-top: 1rem;">
                 <span style="font-weight: 700; font-size: 1.25rem; color: #333;">Total:</span>
-                <span style="font-weight: 700; font-size: 1.25rem; color: #667eea;">${{ number_format($cart->total, 2) }}</span>
+                <span style="font-weight: 700; font-size: 1.25rem; color: #667eea;">Rs. {{ number_format($cart->total, 2) }}</span>
             </div>
         </div>
     </div>

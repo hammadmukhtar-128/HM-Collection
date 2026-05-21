@@ -11,6 +11,12 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class OrderController extends Controller
 {
+    public function index()
+    {
+        $orders = Order::where('user_id', Auth::id())->orderBy('created_at', 'desc')->get();
+        return view('orders.index', compact('orders'));
+    }
+
     public function checkout(Request $request)
     {
         // Handle Buy Now - add watch to cart temporarily
@@ -20,11 +26,13 @@ class OrderController extends Controller
             
             // Clear cart and add only this watch
             $cart->items()->delete();
+
+            $quantity = max(1, min((int) $request->query('quantity', 1), $watch->stock));
             
             CartItem::create([
                 'cart_id' => $cart->id,
                 'watch_id' => $watch->id,
-                'quantity' => 1,
+                'quantity' => $quantity,
                 'price' => $watch->price,
             ]);
             

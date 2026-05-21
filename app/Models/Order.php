@@ -21,6 +21,7 @@ class Order extends Model
         'shipping_zip',
         'shipping_phone',
         'status',
+        'tracking_number',
     ];
 
     public function user(): BelongsTo

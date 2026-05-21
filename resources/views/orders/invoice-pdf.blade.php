@@ -139,8 +139,8 @@
                             <span style="color: #666; font-size: 12px;">{{ $item->watch->brand }}</span>
                         </td>
                         <td style="text-align: center;">{{ $item->quantity }}</td>
-                        <td style="text-align: right;">${{ number_format($item->price, 2) }}</td>
-                        <td style="text-align: right;">${{ number_format($item->subtotal, 2) }}</td>
+                        <td style="text-align: right;">Rs. {{ number_format($item->price, 2) }}</td>
+                        <td style="text-align: right;">Rs. {{ number_format($item->subtotal, 2) }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -151,7 +151,7 @@
         <div class="total-box">
             <div class="total-row">
                 <span>Subtotal:</span>
-                <span><strong>${{ number_format($order->total_amount, 2) }}</strong></span>
+                <span><strong>Rs. {{ number_format($order->total_amount, 2) }}</strong></span>
             </div>
             <div class="total-row">
                 <span>Shipping:</span>
@@ -159,7 +159,7 @@
             </div>
             <div class="total-final">
                 <span>Total:</span>
-                <span style="color: #667eea;">${{ number_format($order->total_amount, 2) }}</span>
+                <span style="color: #667eea;">Rs. {{ number_format($order->total_amount, 2) }}</span>
             </div>
         </div>
     </div>

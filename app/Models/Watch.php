@@ -12,8 +12,15 @@ class Watch extends Model
     protected $fillable = [
         'name',
         'brand',
+        'category',
         'price',
+        'stock',
         'description',
         'image',
     ];
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
 }

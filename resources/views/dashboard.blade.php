@@ -31,7 +31,7 @@
                 <p style="color: #666; margin-bottom: 0.5rem; font-weight: 500;">{{ $watch->brand }}</p>
                 <p style="color: #333; margin-bottom: 1rem; font-size: 0.9rem; line-height: 1.5;">{{ \Illuminate\Support\Str::limit($watch->description, 100) }}</p>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <span style="font-size: 1.5rem; font-weight: 700; color: #667eea;">${{ number_format($watch->price, 2) }}</span>
+                    <span style="font-size: 1.5rem; font-weight: 700; color: #667eea;">Rs. {{ number_format($watch->price, 2) }}</span>
                 </div>
                 <div style="display: flex; gap: 0.5rem; flex-direction: column;">
                     <form action="{{ route('cart.add', $watch->id) }}" method="POST">

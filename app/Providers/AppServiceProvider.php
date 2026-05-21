@@ -21,8 +21,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Share cart count with all views
-        View::composer('*', function ($view) {
+        // Share cart count with all views - only on actual page views, not during auth
+        View::composer([
+            'layouts.*',
+            'dashboard',
+            'home',
+            'about',
+            'contact'
+        ], function ($view) {
             $cartItemCount = 0;
             if (Auth::check()) {
                 $cart = \App\Models\Cart::where('user_id', Auth::id())->first();
